@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>スケジュール帳</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-layout">
+        <div id="sidebar">
+            <div id="clock"></div>
+            <div id="event-details-view">
+                <p class="placeholder">日付を選択してください</p>
+            </div>
+            <div id="diary-button-container">
+                </div>
+            <div class="settings-area">
+                <label>背景色の変更</label>
+                <div id="color-palette-container">
+                    </div>
+            </div>
+        </div>
+        <div class="calendar-wrapper">
+            <div class="container">
+                <div class="header">
+                    <div class="calendar-header">
+                        <button id="prev-month">&lt;</button>
+                        <h2 id="month-year"></h2>
+                        <div class="header-buttons">
+                            <button id="today-btn">今日</button>
+                            <button id="next-month">&gt;</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendar-grid">
+                    <div class="day-name">日</div><div class="day-name">月</div><div class="day-name">火</div>
+                    <div class="day-name">水</div><div class="day-name">木</div><div class="day-name">金</div>
+                    <div class="day-name">土</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="event-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 id="modal-title">予定の作成</h3>
+            <div class="form-body">
+                <input type="hidden" id="event-date">
+                <label>タイトル:</label>
+                <input type="text" id="event-title" placeholder="タイトル">
+                <label>開始:</label>
+                <input type="time" id="event-start-time">
+                <label>終了:</label>
+                <input type="time" id="event-end-time">
+                <label>詳細:</label>
+                <textarea id="event-description" placeholder="詳細" rows="5"></textarea>
+                <label>写真:</label>
+                <input type="file" id="event-image" accept="image/*">
+                <div id="image-preview"></div>
+                <label>文字の色:</label>
+                <input type="color" id="event-color" value="#333333">
+            </div>
+            <div class="modal-footer">
+                <button id="save-event">保存</button>
+                <button id="delete-event" class="hidden">削除</button>
+                <button id="share-event" class="hidden">共有</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="diary-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 id="diary-modal-title">日記の作成・編集</h3>
+            <div class="form-body">
+                <input type="hidden" id="diary-date">
+                <label>日記:</label>
+                <textarea id="diary-text" placeholder="今日あったことを記録しましょう..." rows="15"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button id="save-diary">保存</button>
+                <button id="delete-diary" class="hidden">削除</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobile-details-panel">
+        <div id="panel-handle"></div> <div id="panel-content">
+            <h3 id="mobile-panel-date"></h3>
+            <div id="mobile-panel-events"></div>
+            <div id="mobile-panel-diary"></div>
+            <div id="mobile-panel-photos"></div>
+            <div id="mobile-panel-buttons"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
