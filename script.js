@@ -506,7 +506,6 @@ document.addEventListener('DOMContentLoaded', async function() {
     window.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
         if (e.target === diaryModal) closeDiaryModal();
-        if (e.target === mobileDetailsPanel) closeMobilePanel();
      });
     eventImageInput.addEventListener('change', (e) => { /* ... (変更なし) ... */
         imagePreview.innerHTML = '';
